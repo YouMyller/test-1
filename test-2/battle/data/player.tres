@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3]
+
+[ext_resource type="Script" path="res://battle/data/player_data.gd" id="1_player"]
+[ext_resource type="Script" path="res://battle/data/battle_stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="3_action"]
+[ext_resource type="Resource" path="res://battle/data/actions/check.tres" id="4_check"]
+[ext_resource type="Resource" path="res://battle/data/actions/taunt.tres" id="5_taunt"]
+[ext_resource type="Resource" path="res://battle/data/actions/intimidate.tres" id="6_intimidate"]
+[ext_resource type="Resource" path="res://battle/data/actions/persuade.tres" id="7_persuade"]
+[ext_resource type="Resource" path="res://battle/data/actions/punch.tres" id="8_punch"]
+[ext_resource type="Resource" path="res://battle/data/actions/sling.tres" id="9_sling"]
+[ext_resource type="Resource" path="res://battle/data/actions/focus.tres" id="10_focus"]
+[ext_resource type="Resource" path="res://battle/data/actions/analyze.tres" id="11_analyze"]
+[ext_resource type="Resource" path="res://battle/data/actions/snack.tres" id="12_snack"]
+[ext_resource type="Resource" path="res://battle/data/actions/bandage.tres" id="13_bandage"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("2_stats")
+max_hp = 70
+strength = 14
+dexterity = 10
+defense = 10
+intelligence = 10
+will = 10
+charisma = 10
+speed = 10
+
+[resource]
+script = ExtResource("1_player")
+display_name = "Hero"
+stats = SubResource("Resource_stats")
+actions = Array[ExtResource("3_action")]([ExtResource("4_check"), ExtResource("5_taunt"), ExtResource("6_intimidate"), ExtResource("7_persuade"), ExtResource("8_punch"), ExtResource("9_sling"), ExtResource("10_focus"), ExtResource("11_analyze"), ExtResource("12_snack"), ExtResource("13_bandage")])

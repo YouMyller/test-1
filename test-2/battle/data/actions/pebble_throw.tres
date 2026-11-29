@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="1_action"]
+
+[resource]
+script = ExtResource("1_action")
+display_name = "Pebble Throw"
+category = 1
+description = "A ranged attack."
+target = 1
+kind = 1
+power = 7
+message = "{user} throws a pebble at {target}!"

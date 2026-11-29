@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="1_action"]
+
+[resource]
+script = ExtResource("1_action")
+display_name = "Bandage"
+category = 3
+description = "Restores 35 HP."
+target = 0
+kind = 5
+power = 35
+message = "{user} puts on a bandage."
+max_uses = 1

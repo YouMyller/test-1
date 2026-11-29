@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="1_action"]
+
+[resource]
+script = ExtResource("1_action")
+display_name = "Persuade"
+category = 0
+description = "Charisma vs Will: may convince the target to leave. Easier when it's hurt."
+target = 1
+kind = 2
+base_chance = 0.25
+status = 3
+success_message = "{target} decides to leave."
+fail_message = "{target} won't listen."
+message = "{user} tries to talk {target} out of fighting."

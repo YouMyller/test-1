@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://battle/data/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://battle/data/battle_stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="3_action"]
+[ext_resource type="Resource" path="res://battle/data/actions/pebble_throw.tres" id="4_pebble"]
+[ext_resource type="Resource" path="res://battle/data/actions/taunt.tres" id="5_taunt"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("2_stats")
+max_hp = 24
+strength = 5
+dexterity = 13
+defense = 6
+intelligence = 8
+will = 9
+charisma = 8
+speed = 14
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Pebble Imp"
+color = Color(0.78, 0.56, 0.34, 1)
+body_size = Vector2(120, 120)
+stats = SubResource("Resource_stats")
+actions = Array[ExtResource("3_action")]([ExtResource("4_pebble"), ExtResource("5_taunt")])
+check_text = "A small, quick pest that throws pebbles. Fragile, but hard to outrun."

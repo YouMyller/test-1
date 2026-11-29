@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://battle/data/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://battle/data/battle_stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="3_action"]
+[ext_resource type="Resource" path="res://battle/data/actions/slam.tres" id="4_slam"]
+[ext_resource type="Resource" path="res://battle/data/actions/intimidate.tres" id="5_intimidate"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("2_stats")
+max_hp = 50
+strength = 15
+dexterity = 4
+defense = 13
+intelligence = 3
+will = 5
+charisma = 4
+speed = 6
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Moss Brute"
+color = Color(0.3, 0.55, 0.3, 1)
+body_size = Vector2(200, 200)
+stats = SubResource("Resource_stats")
+actions = Array[ExtResource("3_action")]([ExtResource("4_slam"), ExtResource("5_intimidate")])
+check_text = "A slow, hulking mound of moss. Hits hard, but it's easily rattled."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="1_action"]
+
+[resource]
+script = ExtResource("1_action")
+display_name = "Punch"
+category = 1
+description = "A melee hit. Uses Strength."
+target = 1
+kind = 0
+power = 16
+message = "{user} punches {target}!"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleAction" format=3]
+
+[ext_resource type="Script" path="res://battle/data/battle_action.gd" id="1_action"]
+
+[resource]
+script = ExtResource("1_action")
+display_name = "Check"
+category = 0
+description = "Take a look at an enemy."
+target = 1
+kind = 6
+message = "{user} checks {target}."
