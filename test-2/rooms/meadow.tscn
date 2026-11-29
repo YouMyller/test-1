@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cupt5q55kfgoi"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bj11nng6rkyut" path="res://door/door.tscn" id="2_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
 size = Vector2(2304, 32)
@@ -8,7 +9,7 @@ size = Vector2(2304, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
 size = Vector2(32, 1296)
 
-[node name="Main" type="Node2D" unique_id=1411230305]
+[node name="Meadow" type="Node2D" unique_id=1411230305]
 
 [node name="Ground" type="ColorRect" parent="." unique_id=268169600 groups=["camera_bounds"]]
 offset_right = 2304.0
@@ -16,9 +17,9 @@ offset_bottom = 1296.0
 mouse_filter = 2
 color = Color(0.2, 0.32, 0.22, 1)
 
-[node name="Decor" type="Node2D" parent="."]
+[node name="Decor" type="Node2D" parent="." unique_id=415104179]
 
-[node name="Patch1" type="ColorRect" parent="Decor"]
+[node name="Patch1" type="ColorRect" parent="Decor" unique_id=891997674]
 offset_left = 160.0
 offset_top = 120.0
 offset_right = 420.0
@@ -26,7 +27,7 @@ offset_bottom = 300.0
 mouse_filter = 2
 color = Color(0.16, 0.26, 0.18, 1)
 
-[node name="Patch2" type="ColorRect" parent="Decor"]
+[node name="Patch2" type="ColorRect" parent="Decor" unique_id=1684848598]
 offset_left = 1500.0
 offset_top = 200.0
 offset_right = 1700.0
@@ -34,7 +35,7 @@ offset_bottom = 520.0
 mouse_filter = 2
 color = Color(0.16, 0.26, 0.18, 1)
 
-[node name="Patch3" type="ColorRect" parent="Decor"]
+[node name="Patch3" type="ColorRect" parent="Decor" unique_id=2035591141]
 offset_left = 1900.0
 offset_top = 900.0
 offset_right = 2200.0
@@ -42,7 +43,7 @@ offset_bottom = 1100.0
 mouse_filter = 2
 color = Color(0.16, 0.26, 0.18, 1)
 
-[node name="Patch4" type="ColorRect" parent="Decor"]
+[node name="Patch4" type="ColorRect" parent="Decor" unique_id=589707475]
 offset_left = 300.0
 offset_top = 950.0
 offset_right = 520.0
@@ -50,10 +51,10 @@ offset_bottom = 1200.0
 mouse_filter = 2
 color = Color(0.16, 0.26, 0.18, 1)
 
-[node name="Path" type="ColorRect" parent="Decor"]
+[node name="Path" type="ColorRect" parent="Decor" unique_id=1301679597]
 offset_left = 700.0
 offset_top = 620.0
-offset_right = 1800.0
+offset_right = 2240.0
 offset_bottom = 676.0
 mouse_filter = 2
 color = Color(0.42, 0.36, 0.24, 1)
@@ -75,6 +76,12 @@ shape = SubResource("RectangleShape2D_vertical")
 [node name="Right" type="CollisionShape2D" parent="Walls" unique_id=54377582]
 position = Vector2(2320, 648)
 shape = SubResource("RectangleShape2D_vertical")
+
+[node name="DoorToHall" parent="." unique_id=2081203013 instance=ExtResource("2_door")]
+position = Vector2(2272, 648)
+target_scene = "res://rooms/stone_hall.tscn"
+target_door = &"DoorToMeadow"
+spawn_offset = Vector2(-80, 0)
 
 [node name="Player" parent="." unique_id=699051901 instance=ExtResource("1_player")]
 position = Vector2(1152, 648)

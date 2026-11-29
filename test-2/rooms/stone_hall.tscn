@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://door/door.tscn" id="2_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(1152, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(32, 1944)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inner_wall"]
+size = Vector2(760, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(96, 96)
+
+[node name="StoneHall" type="Node2D"]
+
+[node name="Floor" type="ColorRect" parent="." groups=["camera_bounds"]]
+offset_right = 1152.0
+offset_bottom = 1944.0
+mouse_filter = 2
+color = Color(0.34, 0.33, 0.36, 1)
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="Rug" type="ColorRect" parent="Decor"]
+offset_left = 448.0
+offset_top = 140.0
+offset_right = 704.0
+offset_bottom = 460.0
+mouse_filter = 2
+color = Color(0.45, 0.15, 0.15, 1)
+
+[node name="Runner" type="ColorRect" parent="Decor"]
+offset_left = 64.0
+offset_top = 1592.0
+offset_right = 600.0
+offset_bottom = 1648.0
+mouse_filter = 2
+color = Color(0.45, 0.15, 0.15, 1)
+
+[node name="Tiles" type="ColorRect" parent="Decor"]
+offset_left = 160.0
+offset_top = 760.0
+offset_right = 1000.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.3, 0.29, 0.32, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(576, -16)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(576, 1960)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-16, 972)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1168, 972)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Obstacles" type="StaticBody2D" parent="."]
+
+[node name="WallUpper" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(380, 620)
+shape = SubResource("RectangleShape2D_inner_wall")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/WallUpper"]
+offset_left = -380.0
+offset_top = -20.0
+offset_right = 380.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.2, 1)
+
+[node name="WallLower" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(772, 1220)
+shape = SubResource("RectangleShape2D_inner_wall")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/WallLower"]
+offset_left = -380.0
+offset_top = -20.0
+offset_right = 380.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.2, 1)
+
+[node name="PillarTopLeft" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(288, 300)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/PillarTopLeft"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.2, 1)
+
+[node name="PillarTopRight" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(864, 300)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/PillarTopRight"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.2, 1)
+
+[node name="PillarMiddle" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(576, 920)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/PillarMiddle"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.2, 1)
+
+[node name="CrateA" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(760, 1560)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/CrateA"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.4, 0.28, 0.16, 1)
+
+[node name="CrateB" type="CollisionShape2D" parent="Obstacles"]
+position = Vector2(960, 1780)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Visual" type="ColorRect" parent="Obstacles/CrateB"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.4, 0.28, 0.16, 1)
+
+[node name="DoorToMeadow" parent="." instance=ExtResource("2_door")]
+position = Vector2(32, 1620)
+target_scene = "res://rooms/meadow.tscn"
+target_door = &"DoorToHall"
+spawn_offset = Vector2(80, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(200, 1620)

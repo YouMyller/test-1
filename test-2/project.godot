@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="test-2"
-run/main_scene="res://main.tscn"
+run/main_scene="res://rooms/meadow.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+SceneChanger="*res://scene_changer/scene_changer.gd"
 
 [display]
 
